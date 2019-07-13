@@ -2,5 +2,5 @@ Table of Contents
   Disclaimer
   Acknowledgements
   List of Figures
-  1.1 About Ambuild
-  1.2 Concepts
+   1.1 About Ambuild
+   1.2 Concepts
