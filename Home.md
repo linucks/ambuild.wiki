@@ -1,5 +1,4 @@
-![](media/image3.png){width="6.052777777777778in"
-height="1.207638888888889in"}
+![](../images/Materials_Science_Institute_Logo.jpg)
 
 **Disclaimer**
 
