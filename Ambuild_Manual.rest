@@ -1,4 +1,4 @@
-.. image:: images/Materials Science Institute Logo.png
+.. image:: ~/ambuild.wiki/images/Materials Science Institute Logo.png
 
 **Disclaimer**
 
