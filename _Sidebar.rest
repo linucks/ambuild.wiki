@@ -1,5 +1,5 @@
-.. sidebar:: Disclaimer
-.. sidebar:: Acknowledgements
-.. sidebar:: List of Figures
-.. sidebar:: 1.1 About Ambuild
-.. sidebar:: Concepts
+Disclaimer
+Acknowledgements
+List of Figures
+1.1 About Ambuild
+1.2 Concepts
