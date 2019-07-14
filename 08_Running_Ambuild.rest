@@ -1,0 +1,19 @@
+**8 Running the Ambuild Code**
+
+To run Ambuild the python script is simply run in the directory where
+the python input script is located using:
+
+python **methane**.py
+
+where in the example above, the name of the input script is methane.py.
+
+This will output to the screen. To output to a log file (called **log**)
+the following command should be used:
+
+python **methane**.py > **log**>&1
+
+To run this script in the background, which is recommended as the
+terminal can still be used while the script is running, the command
+becomes:
+
+nohup python **methane**.py > **log**>&1 &
