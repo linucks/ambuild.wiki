@@ -1,4 +1,4 @@
-.. sidebar:: Table of Contents
+Table of Contents
  Disclaimer
  Acknowledgements
  List of Figures
