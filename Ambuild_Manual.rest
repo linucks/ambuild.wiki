@@ -1,6 +1,6 @@
 .. image:: ../images/Materials_Science_Institute_Logo.jpg
 
-.._**Disclaimer**:
+**Disclaimer**
 
 None of the authors, nor the Lancaster University Materials Science
 Institute, nor any contributor to the Ambuild program or its derivatives
