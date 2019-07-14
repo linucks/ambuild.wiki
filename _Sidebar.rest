@@ -1,4 +1,4 @@
-`Page1 <../Page1>`_
+`Page1 <wiki/Page1>`_
 
 Table_of_Contents_
  Disclaimer_
