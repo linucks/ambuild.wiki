@@ -17,7 +17,7 @@ is fit for purpose lies entirely with the user.
 **\
 **
 
-**Table of Contents**
+.. _**Table of Contents**:
 
 +----------+-------------------------------------------------------+----------+
 |          |                                                       | **Page** |
