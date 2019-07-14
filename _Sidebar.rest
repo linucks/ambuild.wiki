@@ -1,2 +1,2 @@
-`Home <wiki/Home>`_
+`Home <Home>`_
 
