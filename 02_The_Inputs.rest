@@ -10,7 +10,7 @@ be found at:
 http://chem5.nchc.org.tw/software/document2007/insightII/doc/formats980/File_Formats_1998.html#781840).
 An example .car file is given in Figure 3.
 
-|Figure 3: An example .car file generated using Materials Studio.|
+.. image:: ../images/Figure_3.jpg
 
 - A “.csv” file that defines which atoms are endGroups and capAtoms
 *etc.* The .csv file should have the same prefix as the .car file, but
@@ -48,8 +48,7 @@ the new bond is formed and the corresponding endGroup in the other
 building block may not be in the same position, depending on the type of
 the two endGroups, which defines the new bond length.
 
-|Figure 4: Cartoon representation of the endGroup and capAtom of an
-Ambuild fragment.|
+.. image:: ../images/Figure_4.jpg
 
 - dihedral: This optional column specifies the atom that defines the
 dihedral angle around the bond between two endGroups. This can be used
@@ -68,8 +67,7 @@ during bond formation.
 
 An example .csv file is given in Figure 5.
 
-|Figure 5: An example .csv file generated for a methane molecule using a
-spreadsheet program.|
+.. image:: ../images/Figure_5.jpg
 
 **2.2 Potential Parameters**
 
