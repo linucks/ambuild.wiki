@@ -1,4 +1,4 @@
-.. figure:: ~/ambuild.wiki/images/Materials_Science_Institute_Logo.png
+.. image:: ../images/Materials_Science_Institute_Logo.jpg
 
 **Disclaimer**
 
@@ -101,8 +101,7 @@ the conditions under which amorphous hyper-crosslinked polymers are
 formed, building the polymer network up from the molecular building
 blocks themselves (Figure 1).
 
-|Figure 1: Pictorial representation of how the Ambuild code can be used
-to generate the structure of an amorphous hyper-crosslinked polymer.|
+.. image:: ../images/Figure_1.jpg
 
 Ambuild is written in Python and integrates to HOOMD-blue (Figure 2), a
 Graphics Processing Unit (GPU) -based molecular dynamics (MD) code also
@@ -112,8 +111,7 @@ code with HOOMD-blue enables very large simulation cell sizes to be
 used, whilst retaining precise control of the simulation cell contents
 and structure generation process.
 
-|Figure 2: The Ambuild code is written in Python and integrates to the
-HOOMD-blue molecular dynamics code.|
+.. image:: ../images/Figure_2.jpg
 
 **1.2 Concepts**
 
@@ -146,7 +144,7 @@ be found at:
 http://chem5.nchc.org.tw/software/document2007/insightII/doc/formats980/File_Formats_1998.html#781840).
 An example .car file is given in Figure 3.
 
-|Figure 3: An example .car file generated using Materials Studio.|
+.. image:: ../images/Figure_3.jpg
 
 - A “.csv” file that defines which atoms are endGroups and capAtoms
 *etc.* The .csv file should have the same prefix as the .car file, but
@@ -184,8 +182,7 @@ the new bond is formed and the corresponding endGroup in the other
 building block may not be in the same position, depending on the type of
 the two endGroups, which defines the new bond length.
 
-|Figure 4: Cartoon representation of the endGroup and capAtom of an
-Ambuild fragment.|
+.. image:: ../images/Figure_4.jpg
 
 - dihedral: This optional column specifies the atom that defines the
 dihedral angle around the bond between two endGroups. This can be used
@@ -204,8 +201,7 @@ during bond formation.
 
 An example .csv file is given in Figure 5.
 
-|Figure 5: An example .csv file generated for a methane molecule using a
-spreadsheet program.|
+.. image:: ../images/Figure_5.jpg
 
 **2.2 Potential Parameters**
 
@@ -495,8 +491,7 @@ endGroups to see if any more can bond with the new parameters (Figure
 6). The blocks remain stationary in this step, unlike in the joinBlocks
 argument.
 
-|Figure 6: Illustration of the zipBlocks process of joining existing
-building blocks together in the cell.|
+.. image:: ../images/Figure_6.jpg
 
 The zipBlocks command is expressed as:
 
@@ -799,29 +794,29 @@ adapted to best mimic the experimental synthesis.
 
 **11.1 Example growBlocks Input Script**
 
-|Figure 7: Example growBlocks script.|
+.. image:: ../images/Figure_7.jpg
 
 **11.2 Example joinBlocks Input Script**
 
-|Figure 8: Example joinBlocks script.|
+.. image:: ../images/Figure_8.jpg
 
 **11.3 Example zipBlocks Input Script**
 
-|Figure 9: Example zipBlocks script.|
+.. image:: ../images/Figure_9.jpg
 
 **11.4 Example Artificial Synthesis Procedure**
 
 Firstly, the polymer is assembled from methane fragments using a
 growBlocks script, whilst solvated with toluene (Figure 10):
 
-|Figure 10: Example polymer growth whilst solvated with toluene.|
+.. image:: ../images/Figure_10.jpg
 
 Secondly, the toluene solvent fragments are removed slowly over a large
 number of steps, optimising the geometry and running MD simulations
 between steps (Figure 11), which simulates the experimental desolvation
 process:
 
-|Figure 11: Example desolvation script.|
+.. image:: ../images/Figure_11.jpg
 
 Finally, the resulting polymer network is worked-up using hydrogen
 fragments (Figure 12), mimicking the acidic or aqueous workup that the
@@ -829,51 +824,8 @@ experimental polymer will be subjected to. This ensures that all of the
 potentially undesired endGroups present are replaced with hydrogen
 atoms, thus revealing the final, desired, polymer network structure:
 
-|Figure 12: Example workup script.|
+.. image:: ../images/Figure_12.jpg
 
 **11.5 Example Statistical Sampling Script**
 
-|image13|
-
-.. |image0| image:: media/image3.png
-   :width: 6.05278in
-   :height: 1.20764in
-.. |Figure 1: Pictorial representation of how the Ambuild code can be used to generate the structure of an amorphous hyper-crosslinked polymer.| image:: media/image4.png
-   :width: 6.26806in
-   :height: 4.27986in
-.. |Figure 2: The Ambuild code is written in Python and integrates to the HOOMD-blue molecular dynamics code.| image:: media/image5.png
-   :width: 6.26806in
-   :height: 2.84931in
-.. |Figure 3: An example .car file generated using Materials Studio.| image:: media/image6.png
-   :width: 6.26806in
-   :height: 2.36944in
-.. |Figure 4: Cartoon representation of the endGroup and capAtom of an Ambuild fragment.| image:: media/image7.png
-   :width: 2.64567in
-   :height: 3.33932in
-.. |Figure 5: An example .csv file generated for a methane molecule using a spreadsheet program.| image:: media/image8.png
-   :width: 3.52362in
-   :height: 2.64049in
-.. |Figure 6: Illustration of the zipBlocks process of joining existing building blocks together in the cell.| image:: media/image9.png
-   :width: 5.35385in
-   :height: 3.21254in
-.. |Figure 7: Example growBlocks script.| image:: media/image10.png
-   :width: 6.26806in
-   :height: 6.54028in
-.. |Figure 8: Example joinBlocks script.| image:: media/image11.png
-   :width: 6.26806in
-   :height: 6.38472in
-.. |Figure 9: Example zipBlocks script.| image:: media/image12.png
-   :width: 6.26806in
-   :height: 6.19236in
-.. |Figure 10: Example polymer growth whilst solvated with toluene.| image:: media/image13.png
-   :width: 6.26806in
-   :height: 7.61944in
-.. |Figure 11: Example desolvation script.| image:: media/image14.png
-   :width: 6.26806in
-   :height: 4.98819in
-.. |Figure 12: Example workup script.| image:: media/image15.png
-   :width: 6.26806in
-   :height: 5.41806in
-.. |image13| image:: media/image16.png
-   :width: 4.00347in
-   :height: 9.69306in
+.. image:: ../images/Figure_13.jpg

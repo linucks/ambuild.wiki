@@ -1,7 +1,6 @@
-![](media/image3.png){width="6.052777777777778in"
-height="1.207638888888889in"}
+![](../images/Materials_Science_Institute_Logo.jpg)
 
-**Disclaimer**
+.. _**Disclaimer**:
 
 None of the authors, nor the Lancaster University Materials Science
 Institute, nor any contributor to the Ambuild program or its derivatives
@@ -18,7 +17,7 @@ is fit for purpose lies entirely with the user.
 **\
 **
 
-**Table of Contents**
+.. _**Table of Contents**:
 
 +----------+-------------------------------------------------------+----------+
 |          |                                                       | **Page** |
