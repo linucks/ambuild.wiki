@@ -5,7 +5,7 @@ create an empty cell object. This is done using the following command:
 
 boxDim=[\ **20**,\ **20**,\ **20**]
 
-mycell = cell.Cell( boxDim, atomMargin=\ **0.5**, bondMargin=\ **0.5**,
+mycell = ab_cell.Cell( boxDim, atomMargin=\ **0.5**, bondMargin=\ **0.5**,
 bondAngleMargin=\ **15**, doLog=\ **False** )
 
 This creates an empty cell object called ‘mycell’. The name mycell is
