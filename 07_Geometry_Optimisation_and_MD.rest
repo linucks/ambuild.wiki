@@ -27,6 +27,9 @@ run.
 - quiet: This asks whether the normal HOOMD-blue runtime output should
 be printed to the screen (False) or not (True).
 
+- dt: The timestep, in picoseconds, that the system takes to equilibrate
+per optimisation cycle.
+
 All other arguments accepted by the mode_minimize_rigid_fire optimiser
 are passed through, so for example, parameters such as fdec,
 alpha_start, *etc.* can be set in the call to optimiseGeometry. (The
@@ -62,7 +65,7 @@ be printed to the screen (False) or not (True).
 
 - T: The temperature coefficient used in the simulation (this doesn’t
 directly relate to a temperature in Kelvin and is reliant on a number of
-factors).
+factors, such as the Boltzmann constant and energy of the system).
 
 - P: The pressure coefficient used in the simulation.
 
@@ -72,6 +75,9 @@ current state of the cell at various intervals.
 - dumpPeriod: How often to save the current state of the cell (*e.g.* a
 dumpPeriod of 20 indicates that the state of the cell should be saved
 after every 20 steps).
+
+- dt: The timestep, in picoseconds, that the system takes to equilibrate
+per MD cycle.
 
 The integrator option can be either 'nvt', or 'npt', where 'nvt' runs by
 default.
