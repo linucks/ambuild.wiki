@@ -100,6 +100,7 @@ distance should be reduced. This will prevent bonds forming between
 endGroups that are too far apart for the bond to be realistic.
 
 **5.4 Updating Blocks**
+
 Blocks can be updated within the cell.
 
 updateFragmentCharges will update the charges on all of the fragments of a given fragmentType within the cell.
