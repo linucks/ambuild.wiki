@@ -69,6 +69,9 @@ An example .csv file is given in Figure 5.
 
 .. image:: ../images/Figure_5.jpg
 
+The following sections describe the various operations that can be performed by Ambuild. For an annotated example script,
+see the builder.py file in the builder directory.
+
 **2.2 Potential Parameters**
 
 It is necessary to supply Ambuild with any potential parameters for
@@ -93,7 +96,7 @@ as well as any bonding rules specified. This is saved as a “.py” script.
 The Input file specifies how Ambuild should assemble the amorphous
 hyper-crosslinked polymer. This runs in the same way as a normal Python
 script, with the option to write the output to a log file. Structural
-output is given as a Python “pickle” file (.pkl, a serialised
+output is given as a zipped Python “pickle” file (.pkl.gz, a serialised
 representation of the entire cell object), which may be converted to a
 .cml or .xyz file so it may be viewed using programs such as Avogadro2.
 The .cml file displays the periodic boundaries of the unit cell, but any
