@@ -6,25 +6,23 @@ intervals. This is done using:
 
 mycell.dump()
 
-The dump command creates a python .pkl file that will be named
+The dump command creates a python .pkl.gz file that will be named
 step_X.pkl where X is a number that will increment each time that the
 dump command is called.
 
 In order to extract coordinates the ab_util.py script
-(~/opt/ambuild.git/ambuild/ab_util.py) can be used. The script should be
+(/opt/ambuild/ambuild/ab_util.py) can be used. The script should be
 called with the path to the .pkl file as the first argument, *e.g.*
 
-~/opt/ambuild.git/ambuild/ab_util.py step_X.pkl
+/opt/ambuild/ambuild/ab_util.py step_X.pkl.gz
 
 The util script will then create a .xyz file of the coordinates and a
 .cml file suitable for viewing with Avogadro2.
 
 The ab_util script also accepts a "--fragments" or "-f" argument, which tells the script to write out files for each fragment separately. This is done as follows:
 
-./ab_util.py -f step_4.pkl
+/opt/ambuild/ambuild/ab_util.py -f step_X.pkl.gz
 
 The ab_util script also accepts a "--blocks" or "-b" argument, which tells the script to write out separate files for each block in the cell. This is done as follows: 
 
-./ab_util.py -b step_4.pkl
-
-
+/opt/ambuild/ambuild/ab_util.py -b step_X.pkl.gz
