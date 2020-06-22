@@ -1,19 +1,97 @@
-**8 Running the Ambuild Code**
+**8.1 How to run Ambuild using Docker**
 
-To run Ambuild the python script is simply run in the directory where
-the python input script is located using:
+Once Ambuild has been successfully installed onto your machine (as is described in the installation guide in detail), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), and conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to go about setting up and running a test script.
 
-python **methane**.py
+1. After logging in to your account, create (or move to) a directory where you wish to run your Ambuild job. For example, my directory will be called: /opt/ambuild/work/testcase:
 
-where in the example above, the name of the input script is methane.py.
+.. image:: ../images/Figure_14.jpg
 
-This will output to the screen. To output to a log file (called **log**)
-the following command should be used:
 
-python **methane**.py > **log** 2>&1
+2. Inside this directory, we will need three things: the Ambuild python input file, all of the required building blocks that you will call in your script, and all of the parameters required to describe the bonds, angles, and intermolecular potentials encountered during the production of your polymer material.
 
-To run this script in the background, which is recommended as the
-terminal can still be used while the script is running, the command
-becomes:
+Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**:
 
-nohup python **methane**.py > **log** 2>&1 &
+.. image:: ../images/Figure_15.jpg
+
+
+3. Next, we will make sure that the test.py Ambuild input file is ready to run. Opening it up shows me this:
+
+.. image:: ../images/Figure_16.jpg
+
+**test.py** is a very simple input file which is designed to determine the minimum cell size that can successfully incorporate all of the building blocks I have asked it to include.
+
+All Ambuild input scripts must begin with the line: #!/usr/bin/env python. 
+
+They must also import the ab_cell module from the ambuild directory within the docker download in order to be able to create a cell to build the polymer structures up within. 
+
+Additional imports may also be required depending on the particular script you wish to run, for example, the ab_util module (also imported from the ambuild directory) is needed in order to restart a script from a previous .pkl.gz output step. This will be shown in more detail later in this guide.
+
+Once we have imported all the necessary modules, we must specify the full path to the directory containing all of the forcefield parameters (in .csv format) needed to build our models. This is done using: **paramsDir="./params"**.
+
+The next thing to do is to set the cell dimensions. Ambuild is designed to build cubic unit cells, with identical x, y, and z dimensions. These can be set using the boxDim argument, as described in our wiki page (section 03_Creating_The_Cell).
+
+We can now create our unit cell and add to the library the fragments we wish to use in our script. This is done using:
+
+**mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )**
+**mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )**
+
+To add multiple fragments to the library, simply repeat the **mycell.libraryAddFragment** command until each fragment has been added. Again, more details about this can be found in our wiki page (section 03_Creating_The_Cell).
+
+As with the parameters, the full path to each building block must be provided to allow the computer to find all of the building blocks it needs to run the script. The path given here shows that the building blocks are found within the **blocks** subdirectory of the working directory in which the input file is located. The blocks directory must contain both the .car and .csv file for each building block required to allow Ambuild to run.
+
+The bonding rules can then be specified for the polymer you wish to build using the **mycell.addBondType** command, as specified in our wiki (section 03_Creating_The_Cell). The bonding rules can be used to describe heterocoupling, homocoupling, and a catalytic pathway.
+
+The next stage in our **test.py** input file is to add the required building blocks into the cell using the **mycell.seed** command. Here, I have added 100 building blocks of methane and 100 building blocks of hydrogen, but these values can, of course, be adjusted to suit your particular case.
+
+The mycell.dump command can then be used to retain structural information. Each time the **mycell.dump** command is called, a new .pkl.gz output file will be generated. This command can also be incorporated into for loops within the script, however, it is advisable not to retain too many output files as these can quickly clog up the free space on your computer.
+
+
+4. Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. To do this, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in **/opt/ambuild/misc/run_ambuild_docker.sh test.py**, replacing **test.py** with the name of your Ambuild input script. This will output to the screen.
+
+It is also possible to run Ambuild scripts in the background (recommended), allowing you to close your terminal window without causing the script to crash. This is done using:
+**nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py**
+
+Structural information from the .pkl.gz output steps can be obtained as discussed in our wiki (section 09_Saving_Results).
+
+**8.2 Running Ambuild from a Previous Output Step using Docker**
+
+If you wish to run Ambuild from a previously-generated .pkl.gz step, this can be done as described below:
+
+1. Follow steps 1 and 2 above. In addition to the Ambuild input file, and directories including all of the required parameters and building blocks, it is also necessary to place the .pkl.gz output step you wish to run the Ambuild input script from inside the working directory you wish to run Ambuild in.
+
+2. Now, we need to make some modifications to our Ambuild input file, test.py, in order to allow it to be started from a previous output step. This is done as follows:
+
+- In the "**#Our imports**" section of the script, add a line saying: **from ambuild import ab_util**.
+
+- Remove the "**#Cell Dimensions:**" section of the script, as the unit cell has already been assembled in the output step you will be importing.
+
+- Remove the **mycell.libraryAddFragment** and **mycell.addBondType** lines (unless you are adding new fragments or bonding rules).
+
+- Remove the **mycell = ab_cell.Cell...** line and replace with the following (with **X** being the number associated with the .pkl.gz output step you wish to begin from):
+
+**mycell = ab_util.cellFromPickle("step_X.pkl.gz", paramsDir=paramsDir )**
+
+The **test.py** script should now look like the image below. If so, it can be run as described above.
+
+.. image:: ../images/Figure_17.jpg
+
+
+**8.3 Adding Volume Flags to the Run_Ambuild_Docker.sh Script**
+
+If you wish to store your forcefield parameter files or building block files in an external directory (i.e. somewhere that is not within the Ambuild docker download), it is possible to tell the computer to search for these at a particular location by adding a volume flag within the **run_ambuild_docker.sh** script to that place. This is done by adding a line such as:
+
+**--volume full_path_to_directory:full_path_to_directory \**
+
+The backslash at the end of the line here is important, as it tells the computer that this section of the script is one continuous line, and to read this as such.
+
+Once this has been added in to the **run_ambuild_docker.sh** script, it is important to also ensure that the Ambuild input script gives the corresponding path to the parameters or building blocks. For example, if I want Ambuild to take the parameters and building blocks from a Dropbox directory containing one directory called **Parameters** and another called **Blocks**, I would add a volume flag saying:
+
+--volume ~/Dropbox:~/Dropbox \
+
+The file path to the building blocks I would like to call in my Ambuild input script would read:
+
+**mycell.libraryAddFragment( filename="~/Dropbox/Blocks/ch4.car..." )**
+
+And I would reference my parameters directory using:
+
+**paramsDir="~/Dropbox/Parameters"**
