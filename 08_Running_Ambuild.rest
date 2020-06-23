@@ -51,14 +51,14 @@ Additional imports may also be required depending on the particular script you w
 
 Once we have imported all the necessary modules, we must specify the full path to the directory containing all of the forcefield parameters (in .csv format) needed to build our models. This is done using: **paramsDir="./params"**.
 
-The next thing to do is to set the cell dimensions. Ambuild is designed to build cubic unit cells, with identical x, y, and z dimensions. These can be set using the **boxDim** argument, as described in our wiki page (section 03_Creating_The_Cell).
+The next thing to do is to set the cell dimensions. Ambuild is designed to build cubic unit cells, with identical x, y, and z dimensions. These can be set using the **boxDim** argument, as described in our wiki page (https://github.com/linucks/ambuild/wiki/03_Creating_The_Cell).
 
 We can now create our unit cell and add to the library the fragments we wish to use in our script. This is done using:
 
 **mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )**
 **mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )**
 
-To add multiple fragments to the library, simply repeat the **mycell.libraryAddFragment** command until each fragment has been added. Again, more details about this can be found in our wiki page (section 03_Creating_The_Cell).
+To add multiple fragments to the library, simply repeat the **mycell.libraryAddFragment** command until each fragment has been added. Again, more details about this can be found in our wiki page (https://github.com/linucks/ambuild/wiki/03_Creating_The_Cell).
 
 As with the parameters, the full path to each building block must be provided to allow the computer to find all of the building blocks it needs to run the script. The path given here shows that the building blocks are found within the **blocks** subdirectory of the working directory in which the input file is located. The blocks directory must contain both the .car and .csv file for each building block required to allow Ambuild to run.
 
@@ -74,7 +74,7 @@ The mycell.dump command can then be used to retain structural information. Each 
 It is also possible to run Ambuild scripts in the background (recommended), allowing you to close your terminal window without causing the script to crash. This is done using:
 **nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py**
 
-Structural information from the .pkl.gz output steps can be obtained as discussed in our wiki (section 09_Saving_Results).
+Structural information from the .pkl.gz output steps can be obtained as discussed in our wiki (https://github.com/linucks/ambuild/wiki/09_Saving_Results).
 
 **8.2 Running Ambuild from a Previous Output Step using Docker**
 
