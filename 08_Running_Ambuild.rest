@@ -1,34 +1,53 @@
 **8.1 How to run Ambuild using Docker**
 
-Once Ambuild has been successfully installed onto your machine (as is described in the installation guide in detail), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), and conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to go about setting up and running a test script.
+Once Ambuild has been successfully installed onto your machine (as is described in the installation guide), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), or conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to set up and run a test script.
 
-1. After logging in to your account, create (or move to) a directory where you wish to run your Ambuild job. For example, my directory will be called: **/opt/ambuild/work/testcase**:
+1. After logging in to your account, create (or move to) a directory where you wish to run your Ambuild job. For example, my directory will be called: **/opt/ambuild/work/testcase**.
 
-.. image:: ../images/Figure_14.jpg
+2. Inside this directory, we will need three things: the Ambuild python input file, all of the required building blocks that you will use in your script, and all of the parameters required to describe the bonds, angles, and intermolecular potentials encountered during the production of your polymer material.
 
-
-
-2. Inside this directory, we will need three things: the Ambuild python input file, all of the required building blocks that you will call in your script, and all of the parameters required to describe the bonds, angles, and intermolecular potentials encountered during the production of your polymer material.
-
-Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**:
-
-.. image:: ../images/Figure_15.jpg
-
+Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**.
 
 
 3. Next, we will make sure that the test.py Ambuild input file is ready to run. Opening it up shows me this:
 
-.. image:: ../images/Figure_16.jpg
+::
 
+    #!/usr/bin/env python3
+    #Our imports
+    from ambuild import ab_cell
+    
+    paramsDir='./params'
+    
+    #Cell Dimensions:
+    boxDim=[20,20,20]
+
+    #Create the cell and add fragments to the library
+    mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )
+
+    mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )
+    mycell.libraryAddFragment( filename='./blocks/hydrogen.car', fragmentType='h2', markBonded=True )
+
+    #Specify the bonding rules
+    mycell.addBondType( 'ch4:a-ch4:a' )
+    mycell.addBondType( 'h2:a-h2:a' )
+    mycell.addBondType( 'ch4:a-h2:a' )
+
+    #Add building blocks to the cell
+    mycell.seed( 100, fragmentType='ch4')
+    mycell.seed( 100, fragmentType='h2')
+
+    #Retain structural information
+    mycell.dump()
 
 
 **test.py** is a very simple input file which is designed to determine the minimum cell size that can successfully incorporate all of the building blocks I have asked it to include.
 
-All Ambuild input scripts must begin with the line: **#!/usr/bin/env python**. 
+All Ambuild input scripts must begin with the line: **#!/usr/bin/env python3**. 
 
-They must also import the **ab_cell** module from the ambuild directory within the docker download in order to be able to create a cell to build the polymer structures up within. 
+They must also import the **ab_cell** module from the ambuild python package in order to be able to create a cell to build the polymer structures up within. 
 
-Additional imports may also be required depending on the particular script you wish to run, for example, the **ab_util** module (also imported from the **ambuild** directory) is needed in order to restart a script from a previous .pkl.gz output step. This will be shown in more detail later in this guide.
+Additional imports may also be required depending on the particular script you wish to run, for example, the **ab_util** module (also imported from the **ambuild** package) is needed in order to restart a script from a previous .pkl.gz output step. This will be shown in more detail later in this guide.
 
 Once we have imported all the necessary modules, we must specify the full path to the directory containing all of the forcefield parameters (in .csv format) needed to build our models. This is done using: **paramsDir="./params"**.
 
@@ -47,7 +66,7 @@ The bonding rules can then be specified for the polymer you wish to build using 
 
 The next stage in our **test.py** input file is to add the required building blocks into the cell using the **mycell.seed** command. Here, I have added 100 building blocks of methane and 100 building blocks of hydrogen, but these values can, of course, be adjusted to suit your particular case.
 
-The mycell.dump command can then be used to retain structural information. Each time the **mycell.dump** command is called, a new .pkl.gz output file will be generated. This command can also be incorporated into for loops within the script, however, it is advisable not to retain too many output files as these can quickly clog up the free space on your computer.
+The mycell.dump command can then be used to retain structural information. Each time **mycell.dump** is called, a new .pkl.gz output file will be generated. This command can also be incorporated into for loops within the script, however, it is advisable not to retain too many output files as these can quickly clog up the free space on your computer.
 
 
 4. Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. To do this, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in **/opt/ambuild/misc/run_ambuild_docker.sh test.py**, replacing **test.py** with the name of your Ambuild input script. This will output to the screen.
@@ -76,8 +95,25 @@ If you wish to run Ambuild from a previously-generated .pkl.gz step, this can be
 **mycell = ab_util.cellFromPickle("step_X.pkl.gz", paramsDir=paramsDir )**
 
 The **test.py** script should now look like the image below. If so, it can be run as described above.
+::
 
-.. image:: ../images/Figure_17.jpg
+    #!/usr/bin/env python3
+
+    #Our imports
+    from ambuild import ab_cell
+    from ambuild import ab_util
+
+    paramsDir='./params'
+
+    #Load output file
+    mycell = ab_util.cellFromPickle("step_1.pkl.gz", paramsDir=paramsDir )
+
+    #Add building blocks to the cell
+    mycell.seed( 100, fragmentType='ch4')
+    mycell.seed( 100, fragmentType='h2')
+
+    #Retain structural information
+    mycell.dump()
 
 
 **8.3 Adding Volume Flags to the Run_Ambuild_Docker.sh Script**
