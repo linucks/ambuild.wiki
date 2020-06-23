@@ -11,33 +11,34 @@ Here, my Ambuild input file is called **test.py**. I have placed all of the buil
 
 3. Next, we will make sure that the test.py Ambuild input file is ready to run. Opening it up shows me this:
 
-#!/usr/bin/env python3
+::
 
-# Our imports
-from ambuild import ab_cell
+    #!/usr/bin/env python3
+    #Our imports
+    from ambuild import ab_cell
+    
+    paramsDir='./params'
+    
+    #Cell Dimensions:
+    boxDim=[20,20,20]
 
-paramsDir='./params'
+    #Create the cell and add fragments to the library
+    mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )
 
-#Cell Dimensions:
-boxDim=[20,20,20]
+    mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )
+    mycell.libraryAddFragment( filename='./blocks/hydrogen.car', fragmentType='h2', markBonded=True )
 
-#Create the cell and add fragments to the library
-mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )
+    #Specify the bonding rules
+    mycell.addBondType( 'ch4:a-ch4:a' )
+    mycell.addBondType( 'h2:a-h2:a' )
+    mycell.addBondType( 'ch4:a-h2:a' )
 
-mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )
-mycell.libraryAddFragment( filename='./blocks/hydrogen.car', fragmentType='h2', markBonded=True )
+    #Add building blocks to the cell
+    mycell.seed( 100, fragmentType='ch4')
+    mycell.seed( 100, fragmentType='h2')
 
-#Specify the bonding rules
-mycell.addBondType( 'ch4:a-ch4:a' )
-mycell.addBondType( 'h2:a-h2:a' )
-mycell.addBondType( 'ch4:a-h2:a' )
-
-#Add building blocks to the cell
-mycell.seed( 100, fragmentType='ch4')
-mycell.seed( 100, fragmentType='h2')
-
-#Retain structural information
-mycell.dump()
+    #Retain structural information
+    mycell.dump()
 
 
 **test.py** is a very simple input file which is designed to determine the minimum cell size that can successfully incorporate all of the building blocks I have asked it to include.
@@ -94,24 +95,25 @@ If you wish to run Ambuild from a previously-generated .pkl.gz step, this can be
 **mycell = ab_util.cellFromPickle("step_X.pkl.gz", paramsDir=paramsDir )**
 
 The **test.py** script should now look like the image below. If so, it can be run as described above.
+::
 
-#!/usr/bin/env python3
+    #!/usr/bin/env python3
 
-#Our imports
-from ambuild import ab_cell
-from ambuild import ab_util
+    #Our imports
+    from ambuild import ab_cell
+    from ambuild import ab_util
 
-paramsDir='./params'
+    paramsDir='./params'
 
-#Load output file
-mycell = ab_util.cellFromPickle("step_1.pkl.gz", paramsDir=paramsDir )
+    #Load output file
+    mycell = ab_util.cellFromPickle("step_1.pkl.gz", paramsDir=paramsDir )
 
-#Add building blocks to the cell
-mycell.seed( 100, fragmentType='ch4')
-mycell.seed( 100, fragmentType='h2')
+    #Add building blocks to the cell
+    mycell.seed( 100, fragmentType='ch4')
+    mycell.seed( 100, fragmentType='h2')
 
-#Retain structural information
-mycell.dump()
+    #Retain structural information
+    mycell.dump()
 
 
 **8.3 Adding Volume Flags to the Run_Ambuild_Docker.sh Script**
