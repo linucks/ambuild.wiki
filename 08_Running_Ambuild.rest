@@ -1,6 +1,6 @@
 **8.1 How to run Ambuild using Docker**
 
-Once Ambuild has been successfully installed onto your machine (as is described in the installation guide), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), or conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to set up and run a test script.
+Once Ambuild has been successfully installed onto your machine (as is described in the installation guide README.md, found at: https://github.com/linucks/ambuild), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), or conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to set up and run a test script.
 
 1. After logging in to your account, create (or move to) a directory where you wish to run your Ambuild job. For example, my directory will be called: **/opt/ambuild/work/testcase**.
 
