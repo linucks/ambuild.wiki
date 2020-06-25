@@ -69,7 +69,9 @@ The next stage in our **test.py** input file is to add the required building blo
 The mycell.dump command can then be used to retain structural information. Each time **mycell.dump** is called, a new .pkl.gz output file will be generated. This command can also be incorporated into for loops within the script, however, it is advisable not to retain too many output files as these can quickly clog up the free space on your computer.
 
 
-4. Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. To do this, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in **/opt/ambuild/misc/run_ambuild_docker.sh test.py**, replacing **test.py** with the name of your Ambuild input script. This will output to the screen.
+4. Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. (Please be aware that the first time Ambuild is run on a new computer account or machine there may be a relatively long start-up process whilst Ambuild downloads the docker images for HOOMD-blue, which are several GB in size. Ambuild will only do this once).  
+
+To run Ambuild from the terminal, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in **/opt/ambuild/misc/run_ambuild_docker.sh test.py**, replacing **test.py** with the name of your Ambuild input script. This will output to the screen.
 
 It is also possible to run Ambuild scripts in the background (recommended), allowing you to close your terminal window without causing the script to crash. This is done using:
 **nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py**
