@@ -9,7 +9,7 @@ Once Ambuild has been successfully installed onto your machine (as is described 
 Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**.
 
 
-3. Next, we will make sure that the test.py Ambuild input file is ready to run. Opening it up shows me this:
+3. Next, we will make sure that the **test.py** Ambuild input file is ready to run. Opening it up shows me this:
 
 ::
 
