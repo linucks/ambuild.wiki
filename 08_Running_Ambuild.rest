@@ -1,4 +1,4 @@
-**8.1 How to run Ambuild using Docker**
+**8.1 How to Set Up an Ambuild Input File**
 
 Once Ambuild has been successfully installed onto your machine (as is described in the installation guide README.md, found at: https://github.com/linucks/ambuild), it is possible to start using it to generate models of amorphous materials such as hyper-crosslinked polymers (HCPs), covalent triazine frameworks (CTFs), or conjugated microporous polymers (CMPs), to name but a few. The following instructions explain how to set up and run a test script.
 
@@ -69,7 +69,9 @@ The next stage in our **test.py** input file is to add the required building blo
 The mycell.dump command can then be used to retain structural information. Each time **mycell.dump** is called, a new .pkl.gz output file will be generated. This command can also be incorporated into for loops within the script, however, it is advisable not to retain too many output files as these can quickly clog up the free space on your computer.
 
 
-4. Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. (Please be aware that the first time Ambuild is run on a new computer account or machine there may be a relatively long start-up process whilst Ambuild downloads the docker images for HOOMD-blue, which are several GB in size. Ambuild will only do this once).  
+**8.2 Running Ambuild Using Docker**
+
+Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. (Please be aware that the first time Ambuild is run on a new computer account or machine there may be a relatively long start-up process whilst Ambuild downloads the docker images for HOOMD-blue, which are several GB in size. Ambuild will only do this once).  
 
 To run Ambuild from the terminal, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in:
 
@@ -81,9 +83,29 @@ It is also possible to run Ambuild scripts in the background (recommended), allo
 
 **nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py**
 
+Each line of the run_ambuild_docker.sh is explained in detail below:
+
+``docker run --rm``: run docker and remove the container on exit.
+
+``--runtime=nvidia``: use the Nvidia environment to take advantage of the GPU acceleration.
+
+``--volume "$PWD":"$PWD"``: make the current working directory from where this command is run (specified using the variable ```"$PWD"```) available inside the container.
+
+``--workdir $PWD``: make the working directory inside the container the full path to the working directory on the local machine. This means that the current working directory where the script is run, will be used as the working directory for running Ambuild.
+
+``--volume /opt/ambuild/ambuild:/usr/lib/python3/dist-packages/ambuild``: make the directory ``/opt/ambuild/ambuild`` on the local file system available as ``/usr/lib/python3/dist-packages/ambuild`` within the container. This makes it possible for the python3 executable within the container to find the ambuild code, so that ``import ambuild`` within the ambuild_script.py works.
+
+``--volume /home/abbie/Dropbox/Ambuild:/home/abbie/Dropbox/Ambuild``: this is the only optional parameter. It makes the directory ``/home/abbie/Dropbox/Ambuild/params`` available within the container. Any additional paths to directories outside the current working directory that are used within the Ambuild script will need to be added in this way.
+
+``glotzerlab/software``: use the docker image from [glotzerlab/software](https://hub.docker.com/r/glotzerlab/software/). This downloads the file from the Docker repository (it's very large - several GB - so the download can take some time, although it's only done once), and uses this to create the container.
+
+``python3 ambuild_script.py``: run the ``ambuild_script.py`` script, containing the Ambuild commands in the current directory with the python3 executable in the container.
+
+
 Structural information from the .pkl.gz output steps can be obtained as discussed in our wiki (https://github.com/linucks/ambuild/wiki/09_Saving_Results).
 
-**8.2 Running Ambuild from a Previous Output Step using Docker**
+
+**8.3 Running Ambuild from a Previous Output Step using Docker**
 
 If you wish to run Ambuild from a previously-generated .pkl.gz step, this can be done as described below:
 
@@ -123,9 +145,11 @@ The **test.py** script should now look like the image below. If so, it can be ru
     mycell.dump()
 
 
-**8.3 Adding Volume Flags to the Run_Ambuild_Docker.sh Script**
+**8.4 Adding Volume Flags to the Run_Ambuild_Docker.sh Script**
 
-If you wish to store your forcefield parameter files or building block files in an external directory (i.e. somewhere that is not within the Ambuild docker download), it is possible to tell the computer to search for these at a particular location by adding a volume flag within the **run_ambuild_docker.sh** script to that place. This is done by adding a line such as:
+The key thing to understand is that the Docker container cannot *see* the local computer file system - it can only access the directory structure within the container. In order to access files on the local computer, any directories will need to be mounted into the container using ```--volume``` arguments, and then the *internal* container path used within any scripts.
+
+For example, if you wish to store your forcefield parameter files or building block files in an external directory (i.e. somewhere that is not within the Ambuild docker download), it is possible to tell the computer to search for these at a particular location by adding a volume flag within the **run_ambuild_docker.sh** script to that place. This is done by adding a line such as:
 
 --**volume full_path_to_directory:full_path_to_directory** \
 
