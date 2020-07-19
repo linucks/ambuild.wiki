@@ -5,7 +5,7 @@ the conditions under which amorphous hyper-crosslinked polymers are
 formed, building the polymer network up from the molecular building
 blocks themselves (Figure 1).
 
-.. image:: ../images/Figure_1.jpg
+.. image:: images/Figure_1.jpg
 
 Ambuild is written in Python and integrates to HOOMD-blue (Figure 2), a
 Graphics Processing Unit (GPU) -based molecular dynamics (MD) code also
@@ -15,7 +15,7 @@ code with HOOMD-blue enables very large simulation cell sizes to be
 used, whilst retaining precise control of the simulation cell contents
 and structure generation process.
 
-.. image:: ../images/Figure_2.jpg
+.. image:: images/Figure_2.jpg
 
 **1.2 Concepts**
 
