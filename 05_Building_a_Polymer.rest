@@ -63,7 +63,7 @@ endGroups to see if any more can bond with the new parameters (Figure
 6). The blocks remain stationary in this step, unlike in the joinBlocks
 argument.
 
-.. image:: ../images/Figure_6.jpg
+.. image:: images/Figure_6.jpg
 
 The zipBlocks command is expressed as:
 
