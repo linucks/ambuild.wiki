@@ -15,29 +15,29 @@ adapted to best mimic the experimental synthesis.
 
 **11.1 Example growBlocks Input Script**
 
-.. image:: ../images/Figure_7.jpg
+.. image:: images/Figure_7.jpg
 
 **11.2 Example joinBlocks Input Script**
 
-.. image:: ../images/Figure_8.jpg
+.. image:: images/Figure_8.jpg
 
 **11.3 Example zipBlocks Input Script**
 
-.. image:: ../images/Figure_9.jpg
+.. image:: images/Figure_9.jpg
 
 **11.4 Example Artificial Synthesis Procedure**
 
 Firstly, the polymer is assembled from methane fragments using a
 growBlocks script, whilst solvated with toluene (Figure 10):
 
-.. image:: ../images/Figure_10.jpg
+.. image:: images/Figure_10.jpg
 
 Secondly, the toluene solvent fragments are removed slowly over a large
 number of steps, optimising the geometry and running MD simulations
 between steps (Figure 11), which simulates the experimental desolvation
 process:
 
-.. image:: ../images/Figure_11.jpg
+.. image:: images/Figure_11.jpg
 
 Finally, the resulting polymer network is worked-up using hydrogen
 fragments (Figure 12), mimicking the acidic or aqueous workup that the
@@ -45,8 +45,8 @@ experimental polymer will be subjected to. This ensures that all of the
 potentially undesired endGroups present are replaced with hydrogen
 atoms, thus revealing the final, desired, polymer network structure:
 
-.. image:: ../images/Figure_12.jpg
+.. image:: images/Figure_12.jpg
 
 **11.5 Example Statistical Sampling Script**
 
-.. image:: ../images/Figure_13.jpg
+.. image:: images/Figure_13.jpg
