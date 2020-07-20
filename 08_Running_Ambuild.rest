@@ -54,9 +54,10 @@ Once we have imported all the necessary modules, we must specify the full path t
 The next thing to do is to set the cell dimensions. Ambuild is designed to build cubic unit cells, with identical x, y, and z dimensions. These can be set using the **boxDim** argument, as described in our wiki page (https://github.com/linucks/ambuild/wiki/03_Creating_The_Cell).
 
 We can now create our unit cell and add to the library the fragments we wish to use in our script. This is done using:
-
-**mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )**
-**mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )**
+```
+mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5, paramsDir=paramsDir )
+mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='ch4', markBonded=True )
+```
 
 To add multiple fragments to the library, simply repeat the **mycell.libraryAddFragment** command until each fragment has been added. Again, more details about this can be found in our wiki page (https://github.com/linucks/ambuild/wiki/03_Creating_The_Cell).
 
@@ -74,14 +75,16 @@ The mycell.dump command can then be used to retain structural information. Each 
 Now that the Ambuild input file is set up correctly, it can be run directly from the terminal. (Please be aware that the first time Ambuild is run on a new computer account or machine there may be a relatively long start-up process whilst Ambuild downloads the docker images for HOOMD-blue, which are several GB in size. Ambuild will only do this once).  
 
 To run Ambuild from the terminal, firstly ensure that you are inside the working directory containing the Ambuild input script, in my case /opt/ambuild/work/testcase. Then, simply type in:
-
-**/opt/ambuild/misc/run_ambuild_docker.sh test.py**
+```
+/opt/ambuild/misc/run_ambuild_docker.sh test.py
+```
 
 Replacing **test.py** with the name of your Ambuild input script. This will output to the screen.
 
 It is also possible to run Ambuild scripts in the background (recommended), allowing you to close your terminal window without causing the script to crash. This is done using:
-
-**nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py**
+```
+nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py
+```
 
 Each line of the run_ambuild_docker.sh is explained in detail below:
 
