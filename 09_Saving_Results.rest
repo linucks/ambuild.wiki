@@ -13,16 +13,17 @@ dump command is called.
 In order to extract coordinates the ab_util.py script
 (/opt/ambuild/ambuild/ab_util.py) can be used. The script should be
 called with the path to the .pkl file as the first argument, *e.g.*
-
+```
 /opt/ambuild/ambuild/ab_util.py step_X.pkl.gz
-
+```
 The util script will then create a .xyz file of the coordinates and a
 .cml file suitable for viewing with Avogadro2.
 
 The ab_util script also accepts a "--fragments" or "-f" argument, which tells the script to write out files for each fragment separately. This is done as follows:
-
+```
 /opt/ambuild/ambuild/ab_util.py -f step_X.pkl.gz
-
+```
 The ab_util script also accepts a "--blocks" or "-b" argument, which tells the script to write out separate files for each block in the cell. This is done as follows: 
-
+```
 /opt/ambuild/ambuild/ab_util.py -b step_X.pkl.gz
+```
