@@ -7,7 +7,7 @@ Institute, nor any contributor to the Ambuild program or its derivatives
 guarantee that the software and associated documentation is free from
 error. Neither do they accept responsibility for any loss or damage that
 results from its use. The responsibility for ensuring that the software
-is fit for purpose lies entirely with the user.
+is fit for purpose lies entirely with the user. Ambuild is running under a GPL license, which can be accessed here: https://github.com/linucks/ambuild/blob/master/LICENSE.
 
 **
 **
