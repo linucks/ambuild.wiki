@@ -154,18 +154,22 @@ The key thing to understand is that the Docker container cannot *see* the local 
 
 For example, if you wish to store your forcefield parameter files or building block files in an external directory (i.e. somewhere that is not within the Ambuild docker download), it is possible to tell the computer to search for these at a particular location by adding a volume flag within the **run_ambuild_docker.sh** script to that place. This is done by adding a line such as:
 
---**volume full_path_to_directory:full_path_to_directory** \
-
+```
+--volume full_path_to_directory:full_path_to_directory
+```
 The backslash at the end of the line here is important, as it tells the computer that this section of the script is one continuous line, and to read this as such.
 
 Once this has been added in to the **run_ambuild_docker.sh** script, it is important to also ensure that the Ambuild input script gives the corresponding path to the parameters or building blocks. For example, if I want Ambuild to take the parameters and building blocks from a Dropbox directory containing one directory called **Parameters** and another called **Blocks**, I would add a volume flag saying:
-
---**volume ~/Dropbox:~/Dropbox** \
+```
+--volume ~/Dropbox:~/Dropbox
+```
 
 The file path to the building blocks I would like to call in my Ambuild input script would read:
-
-**mycell.libraryAddFragment( filename="~/Dropbox/Blocks/ch4.car..." )**
+```
+mycell.libraryAddFragment( filename="~/Dropbox/Blocks/ch4.car..." )
+```
 
 And I would reference my parameters directory using:
-
-**paramsDir="~/Dropbox/Parameters"**
+```
+paramsDir="~/Dropbox/Parameters"
+```
