@@ -5,9 +5,7 @@ The molecular fragments are specified using two input files:
 - A “.car” file, which contains the coordinates and atom types of each
 of the polymer building blocks (each building block having a separate
 .car file). This file can be prepared using programs such as Avogadro or
-Materials Studio, and more information about the format of this file can
-be found at:
-http://chem5.nchc.org.tw/software/document2007/insightII/doc/formats980/File_Formats_1998.html#781840).
+Materials Studio.
 An example .car file is given in Figure 3.
 
 .. image:: images/Figure_3.jpg
@@ -85,8 +83,8 @@ The Ambuild code uses a simple harmonic bond and angle potential, a
 cosine harmonic dihedral and improper potential and a Lennard-Jones pair
 potential. The building blocks are held rigid, meaning that only the
 bonds, bond angles and dihedral angles between building blocks are
-described. (More information can be found at:
-http://glotzerlab.engin.umich.edu/hoomd-blue/).
+described. More detailed information about the parameters needed to run Ambuild can be found at:
+http://glotzerlab.engin.umich.edu/hoomd-blue/, and https://hoomd-blue.readthedocs.io/en/stable/package-md.html.
 
 **2.3 The Input File**
 
