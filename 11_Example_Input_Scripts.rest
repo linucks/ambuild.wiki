@@ -46,34 +46,36 @@ adapted to best mimic the experimental synthesis.
 
 **11.2 Example joinBlocks Input Script**
 
-.. image:: images/Figure_8.jpg
+::
+
+    #!/usr/bin/env python3
+  
+    #Our imports
+    from ambuild import ab_cell
+
+    #Cell Dimensions
+    boxDim=[30,30,30]
+
+    #Create the Cell
+    paramsDir='./params'
+    mycell = ab_cell.Cell(boxDim, atomMargin=0.1, bondMargin=0.5, bondAngleMargin=5,  paramsDir=paramsDir )
+
+    #Add Fragments to the Library
+    mycell.libraryAddFragment( filename='./blocks/ch4.car', fragmentType='Me' )
+
+    #Specify Bonding Rules
+    mycell.addBondType( 'Me:a-Me:a' )
+
+    #Seed the Cell with the Building Blocks in the Library
+    mycell.seed( 100, fragmentType='Me' )
+    mycell.optimiseGeometry(quiet=False)
+
+    for i in range(100):
+        mycell.joinBlocks(1, cellEndGroups=None, maxTries=500)
+        mycell.optimiseGeometry(quiet=False)
+        mycell.dump()
+        mycell.runMD(doDihedral=True, rCut=10, mdCycles=1000000, T=55.0)
 
 **11.3 Example zipBlocks Input Script**
 
 .. image:: images/Figure_9.jpg
-
-**11.4 Example Artificial Synthesis Procedure**
-
-Firstly, the polymer is assembled from methane fragments using a
-growBlocks script, whilst solvated with toluene (Figure 10):
-
-.. image:: images/Figure_10.jpg
-
-Secondly, the toluene solvent fragments are removed slowly over a large
-number of steps, optimising the geometry and running MD simulations
-between steps (Figure 11), which simulates the experimental desolvation
-process:
-
-.. image:: images/Figure_11.jpg
-
-Finally, the resulting polymer network is worked-up using hydrogen
-fragments (Figure 12), mimicking the acidic or aqueous workup that the
-experimental polymer will be subjected to. This ensures that all of the
-potentially undesired endGroups present are replaced with hydrogen
-atoms, thus revealing the final, desired, polymer network structure:
-
-.. image:: images/Figure_12.jpg
-
-**11.5 Example Statistical Sampling Script**
-
-.. image:: images/Figure_13.jpg
