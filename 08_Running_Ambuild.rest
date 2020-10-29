@@ -83,7 +83,12 @@ Replacing **test.py** with the name of your Ambuild input script. This will outp
 
 It is also possible to run Ambuild scripts in the background (recommended), allowing you to close your terminal window without causing the script to crash. This is done using:
 ```
-nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py
+nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py &
+```
+
+Another potential option, which again allows you to run Ambuild in the background, is to set off the script so it writes to a log file (in the same way that the command above will write the output to a file called 'nohup.out', the following command will pipe the output to a file called 'log'):
+```
+nohup /opt/ambuild/misc/run_ambuild_docker.sh test.py > log 2>&1 &
 ```
 
 Each line of the run_ambuild_docker.sh is explained in detail below:
