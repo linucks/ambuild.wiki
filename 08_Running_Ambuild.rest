@@ -6,7 +6,7 @@ Once Ambuild has been successfully installed onto your machine (as is described 
 
 2. Inside this directory, we will need three things: the Ambuild python input file, all of the required building blocks that you will use in your script, and all of the parameters required to describe the bonds, angles, and intermolecular potentials encountered during the production of your polymer material.
 
-Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**.
+Here, my Ambuild input file is called **test.py**. I have placed all of the building blocks I need to run this script (found within the tests/blocks directory downloaded as part of the Ambuild install) within a directory called **blocks**, and all of the parameter forcefields in a directory called **params**.
 
 
 3. Next, we will make sure that the **test.py** Ambuild input file is ready to run. Opening it up shows me this:
@@ -131,7 +131,7 @@ If you wish to run Ambuild from a previously-generated .pkl.gz step, this can be
 
 **mycell = ab_util.cellFromPickle("step_X.pkl.gz", paramsDir=paramsDir )**
 
-The **test.py** script should now look like the image below. If so, it can be run as described above.
+The **test.py** script should now look like the one below. If so, it can be run as described above.
 ::
 
     #!/usr/bin/env python3
