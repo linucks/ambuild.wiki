@@ -10,25 +10,19 @@ dt=\ **0.005**, Etol=\ **1e-5**)
 
 The arguments accepted by optimiseGeometry are:
 
-- rigidBody: This asks whether to do a rigid-body (True) or all-atom
-(False) optimisation.
+- rigidBody: This asks whether to do a rigid-body (True) or all-atom (False) optimisation.
 
-- doDihedral: This asks whether or not to include the dihedral terms
-(True or False).
+- doDihedral: This asks whether or not to include the dihedral terms (True or False).
 
-- doImproper: This asks whether or not to include the improper terms
-(True or False).
+- doImproper: This asks whether or not to include the improper terms (True or False).
 
-- rCut: This is the van der Waals cut-off distance used (angstroms).
+- rCut: This is the van der Waals cut-off distance used (angstroms). Generally, a minimum rCut value of 10 should be used to describe the system.
 
-- optCycles: This is the number of HOOMD-blue optimisation cycles to
-run.
+- optCycles: This is the number of HOOMD-blue optimisation cycles to run (**default = 1 million cycles**).
 
-- quiet: This asks whether the normal HOOMD-blue runtime output should
-be printed to the screen (False) or not (True).
+- quiet: This asks whether the normal HOOMD-blue runtime output should be printed to the screen (False) or not (True).
 
-- dt: The timestep, in picoseconds, that the system takes to equilibrate
-per optimisation cycle.
+- dt: The timestep, in picoseconds, that the system takes to equilibrate per optimisation cycle (**default = 0.0001 ps**).
 
 All other arguments accepted by the mode_minimize_rigid_fire optimiser
 are passed through, so for example, parameters such as fdec,
@@ -53,34 +47,25 @@ integrator='**npt**')
 
 The variables for the runMD argument are given as:
 
-- doDihedral: This asks whether or not to include the dihedral terms
-(True or False).
+- doDihedral: This asks whether or not to include the dihedral terms (True or False).
 
-- quiet: This asks whether the normal HOOMD-blue runtime output should
-be printed to the screen (False) or not (True).
+- quiet: This asks whether the normal HOOMD-blue runtime output should be printed to the screen (False) or not (True).
 
 - rCut: This is the van der Waals cut-off distance used (angstroms).
 
-- mdCycles: This is the number of HOOMD-blue MD cycles to run.
+- mdCycles: This is the number of HOOMD-blue MD cycles to run (**default = 100,000 cycles**).
 
-- T: The temperature coefficient used in the simulation (this doesn’t
-directly relate to a temperature in Kelvin and is reliant on a number of
-factors, such as the Boltzmann constant and energy of the system).
+- T: The temperature factor used in the simulation (this doesn’t directly relate to a temperature in Kelvin and is reliant on a number of factors, such as the Boltzmann constant, and is better defined as the amount of energy added to the system).
 
 - P: The pressure coefficient used in the simulation.
 
-- dump: A True or False command asking whether or not to save the
-current state of the cell at various intervals.
+- dump: A True or False command asking whether or not to save the current state of the cell at various intervals.
 
-- dumpPeriod: How often to save the current state of the cell (*e.g.* a
-dumpPeriod of 20 indicates that the state of the cell should be saved
-after every 20 steps).
+- dumpPeriod: How often to save the current state of the cell (*e.g.* a dumpPeriod of 20 indicates that the state of the cell should be saved after every 20 steps).
 
-- dt: The timestep, in picoseconds, that the system takes to equilibrate
-per MD cycle.
+- dt: The timestep, in picoseconds, that the system takes to equilibrate per MD cycle (**default = 0.0001 ps**).
 
-The integrator option can be either 'nvt', or 'npt', where 'nvt' runs by
-default.
+The integrator option can be either 'nvt' (constant number of molecules, cell volume and temperature), or 'npt' (constant number of molecules, cell pressure and temperature) (**default = 'nvt'**).
 
 **7.3 Geometry Optimisation and Molecular Dynamics Combined**
 
@@ -94,3 +79,5 @@ mycell.runMDAndOptimise( doDihedral=True )
 
 All the arguments accepted by the optimiseGeometry and runMD commands
 are accepted by runMDAndOptimise.
+
+More information about the units of measurement used within HOOMD-blue2 can be found here: https://hoomd-blue.readthedocs.io/en/stable/units.html
