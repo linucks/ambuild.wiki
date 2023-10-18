@@ -157,5 +157,100 @@ fragments, with no solvent, catalyst, or influence from other reagents (Sections
 
 **11.5 Example Trajectory Analysis Input Script**
 
-Visualise this script using VMD, specifying the filetype as DL_POLY HISTORY C.
+Visualise this script using VMD, specifying the filetype as DL_POLY_C HISTORY. This script is made up of two parts: the first (First_frame_header.py) creates the 'HISTORY' file and adds the first few lines that only appear in the header of the file, and the second (VMD_analysis.py) then takes sequential Ambuild .xyz files and appends to the DL_POLY_C 'HISTORY' file by unpickling each one at a time to give the CONFIG files, then creating a HISTORY file for each frame and sticking them together to get a full HISTORY.
+
+This needs to be run on a set of .pkl.gz files which all have the SAME number of atoms.
+
+The two scripts are linked by the **Analysis.sh** file, which can be run using ./Analysis.sh. All three files need to be in the same directory as the pickle steps of interest.
+
+**Analysis.sh**
 ::
+    #!/bin/bash
+
+    python First_frame_header.py
+
+    for i in step_*.pkl.gz
+    do
+    /opt/ambuild/ambuild/ab_util.py ${i} -da
+    python VMD_analysis.py ${i}
+    done
+
+    rm CONTROL CONFIG FIELD
+
+To use for a different system, you will need to edit the forcefield types, masses and charges in VMD_analysis.py. The number of MD cycles, integration timestep (dt), number of atoms and unit cell length need to be inputted to the VMD_analysis.py script. The number of atoms also needs to be inputted into First_frame_header.py. If the number of atoms is too low or not all of the required forcefield types are added, the script will not include all of the atoms within the HISTORY file, which will cause it to not load successfully in VMD.
+
+It is necessary to run this on a machine that has Ambuild installed as otherwise it won't be able to generate the DL_POLY inputs. When the script is running, Ambuild may ask for additional parameters to be added to the parameters directory, but we are not actually running the DL_POLY job, just visualising the HOOMD-blue trajectory that already contains the necessary parameters, this is not required.
+
+**First_frame_header.py**
+::
+    #Change the number of atoms here as appropriate. 
+    number_of_atoms = 100
+
+    with open('HISTORY', 'w') as output:
+        output.write('Ambuild CONFIG file\n         0         1       '+str(number_of_atoms)+'\n')
+
+**VMD_analysis.py**
+::
+    import sys
+    import re
+
+    #Take the input filename from the terminal in the format 'step_x.pkl.gz'
+    input_filename = sys.argv[1]
+
+    #Change the number of MD cycles, dt (integration timestep), number of atoms and cell_length here as appropriate. We think the standard dt=0.0001. Keep the speech marks around the cell_lengths to get them to write to the correct number of decimal places.
+    MD_cycles = 1000
+    integration_timestep = 0.0001
+    number_of_atoms = 100
+    x_cell_length = '70'
+    y_cell_length = '70'
+    z_cell_length = '200'
+
+    #Split the filename up so you just keep the pickle step number x
+    delimiters = '_', '.'
+    regex_pattern = '|'.join(map(re.escape, delimiters))
+    step_number = re.split(regex_pattern, input_filename)[1]
+    timestep = int(step_number) * int(MD_cycles)
+
+    #Open the CONFIG file as read-only and read in the data. Create an empty list called filedata to add the bits we want to.
+    with open('CONFIG', 'r') as CONFIG_file:
+        data = CONFIG_file.readlines()
+
+    filedata = []
+
+    #Skip the first five lines as we're going to put these in manually. Then, work out which lines have the forcefield types on (as we'll need to add to these) and which have the coordinates. Then, specify the masses and charges for all of the FF types and tell it to replace the original FF line of 'c' with 'c, atom number, mass, charge' and then add the positions underneath as they are. Add all this info to filedata.
+    #EDIT the masses and charges to be appropriate to your system, as these are currently set to the atomic mass and atomic number, respectively!
+    #Add or remove atom types as appropriate for your system.
+    line = 0
+    atom_number = 0
+    for line_contents in data:
+        line = line + 1
+        if line > 5:
+            if (line % 2) == 0:
+                label = line_contents.split()[0]
+                atom_number = atom_number + 1
+                if label == 'h':
+                    mass = '1.008'
+                    charge = '1'
+                elif label == 'c':
+                    mass = '12.011'
+                    charge = '6'
+                elif label == 'xx':
+                    mass = '20'
+                    #Making up a random charge here but this needs correcting!
+                    charge = '10'
+                else:
+                    break
+                new_label = str(label) + '               ' + str(atom_number) + '   ' + str(mass) + '    ' + str(charge)
+                filedata.append(new_label)
+            if (line % 2) == 1:
+                coordinates = '  ' + line_contents.split()[0] + '  ' + line_contents.split()[1] + '  ' + line_contents.split()[2]
+                filedata.append(coordinates)
+
+    #Set up the new frame header
+    with open('HISTORY', 'a') as output:
+        output.write('timestep      '+str(timestep)+'       '+str(number_of_atoms)+'         0         1    '+str(integration_timestep)+'\n   ' + str(x_cell_length) + '       0.000       0.000\n   0.000       ' + str(y_cell_length) + '       0.000\n   0.000       0.000       ' + str(z_cell_length) + '\n')
+    
+    #Add the filedata for the new frame to the HISTORY file
+    with open('HISTORY', 'a') as output:
+        for string_tuple in filedata:
+            output.write(f'{string_tuple}\n')
