@@ -55,7 +55,7 @@ The variables for the runMD argument are given as:
 
 - mdCycles: This is the number of HOOMD-blue MD cycles to run (**default = 100,000 cycles**).
 
-- T: The temperature factor used in the simulation (this doesn’t directly relate to a temperature in Kelvin and is reliant on a number of factors, such as the Boltzmann constant, and is better defined as the amount of energy added to the system).
+- T: The temperature factor used in the simulation (this doesn’t directly relate to a temperature in Kelvin and is reliant on a number of factors, such as the Boltzmann constant, and is better defined as the amount of energy added to the system). Please see below for more information regarding the temperature.
 
 - P: The pressure coefficient used in the simulation.
 
@@ -81,3 +81,7 @@ All the arguments accepted by the optimiseGeometry and runMD commands
 are accepted by runMDAndOptimise.
 
 More information about the units of measurement used within HOOMD-blue2 can be found here: https://hoomd-blue.readthedocs.io/en/stable/units.html
+
+**7.4 HOOMD-Blue Temperature Statement**
+
+HOOMD-Blue’s nomenclature lacks clarity when referring to temperature, which is common in the field as the thermal energy is the more useful parameter at the scale HOOMD-Blue models. A temperature factor in kelvins is specified when the cell is created, which provides the baseline temperature for particles in the cell. The actual temperature of the cell depends on the kinetic energy of the cell at a particular instance and the Boltzmann constant of the individual simulation cell. We therefore believe that the temperature factor is the best quantity to relate the atomistic scale thermal energy of the simulation cell to the macro scale temperature of a laboratory reaction.  
