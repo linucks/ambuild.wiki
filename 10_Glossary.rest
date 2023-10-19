@@ -4,8 +4,8 @@
 | Term                | Explanation                                   |
 +---------------------+-----------------------------------------------+
 | ab_util.py          | In order to extract coordinates the           |
-|                     | ab_util.py script in the Ambuild directory    |
-|                     | ( /opt/ambuild/builder/util.py) can be used.  |
+|                     | ab_util.py script in the ambuild directory    |
+|                     | (/opt/ambuild/ambuild/ab_util.py) can be used.|
 +---------------------+-----------------------------------------------+
 | ab_util.py -b       | The util script also accepts a "-b" argument, |
 |                     | which tells the script to write out separate  |
