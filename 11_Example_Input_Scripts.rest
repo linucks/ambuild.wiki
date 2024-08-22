@@ -254,3 +254,48 @@ It is necessary to run this on a machine that has Ambuild installed as otherwise
     with open('HISTORY', 'a') as output:
         for string_tuple in filedata:
             output.write(f'{string_tuple}\n')
+
+**11.6 Example Cluster Generation for Py-CMP**
+
+::
+
+    #!/usr/bin/env python3
+
+    # Our imports
+    from ambuild import ab_cell
+    from ambuild import ab_util
+
+    #Specify the parameters directory
+    paramsDir = 'Parameters'
+
+    #Specify the cell dimensions
+    boxDim = [60,60,60]
+
+    #Create the cell
+    mycell = ab_cell.Cell(boxDim, atomMargin = 0.1, bondMargin = 0.5, bondAngleMargin = 5, paramsDir = paramsDir)
+
+    #Add building block fragments to the library
+    mycell.libraryAddFragment(filename = 'Blocks/Pyrene.car', fragmentType = 'Pyrene', markBonded = True)
+    mycell.libraryAddFragment(filename = 'Blocks/DMF.car', fragmentType = 'DMF')
+
+    #Specify bonding rules
+    mycell.addBondType('Pyrene:a-Pyrene:a')
+
+    #Seed the cell with one tetrabromopyrene in the centre of the cell
+    mycell.seed( 1, fragmentType = 'Pyrene', center = True)
+    #Fill the remaining cell volume with DMF, optimise and run MD
+    mycell.seed( 3000, fragmentType = 'DMF')
+    mycell.optimiseGeometry(doDihedral = True, rCut = 10, optCycles = 1000000, dt = 0.0001)
+    mycell.runMD(doDihedral = True, rCut = 10, mdCycles = 100000, dt=0.0001, T = 1.2)
+
+    #Set up a loop to run over 9 steps, generating a cluster with ten pyrene units in the presence of DMF
+    for i in range(9):
+        #Remove the DMF solvent
+        mycell.deleteBlocks(fragmentTypes = 'DMF', maxFrags = 3000)
+        #Grow one pyrene building block onto the existing polymer fragment, and re-seed the solvent
+        mycell.growBlocks(toGrow = 1, cellEndGroups = None, libraryEndGroups = 'Pyrene:a', maxTries = 500)
+        mycell.seed( 3000, fragmentType = 'DMF')
+        #Establish whether any new bonds can form with relaxed bonding criteria, then run optimisation and MD
+        mycell.zipBlocks(bondMargin = 5.0, bondAngleMargin = 70)
+        mycell.optimiseGeometry(doDihedral = True, rCut = 10, optCycles = 1000000, dt = 0.0001)
+        mycell.runMD(doDihedral = True, rCut = 10, mdCycles = 100000, dt=0.0001, T = 1.2)
